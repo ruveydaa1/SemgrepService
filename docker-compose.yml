@@ -1,0 +1,18 @@
+services:
+  semgrep-instance-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: semgrep-instance-1
+    ports:
+      - "5278:8080"
+    restart: unless-stopped
+
+  semgrep-instance-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: semgrep-instance-2
+    ports:
+      - "5281:8080"
+    restart: unless-stopped
